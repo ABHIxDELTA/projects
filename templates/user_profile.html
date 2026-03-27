@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ profile_user.name }} | Profile</title>
+    <link rel="stylesheet" href="{% static 'css/user_details.css' %}">
+</head>
+
+<body>
+
+<header>
+    <a href="{% url 'mainmenu' %}">Home</a>
+    <a href="{% url 'postss' %}">Explore</a>
+    <a href="{% url 'logout' %}">Logout</a>
+</header>
+
+<section class="cover"
+    {% if profile_user.cover_image %}
+        style="background-image: url('{{ profile_user.cover_image.url }}');"
+    {% endif %}>
+</section>
+
+<section class="profile-section">
+    <div class="profile-container">
+
+        {% if profile_user.profile_image %}
+            <img src="{{ profile_user.profile_image.url }}" class="profile-img" alt="{{ profile_user.name }}">
+        {% else %}
+            <img src="{% static 'images/default_profile.jpg' %}" class="profile-img" alt="Default Profile">
+        {% endif %}
+
+        <h1>{{ profile_user.name }}</h1>
+
+        {% if profile_user.username %}
+            <p class="username">@{{ profile_user.username }}</p>
+        {% else %}
+            <p class="username">@{{ profile_user.name|slugify }}</p>
+        {% endif %}
+
+        <p class="email">{{ profile_user.email }}</p>
+
+        <div class="follow-stats">
+            <span>{{ profile_user.followers.count }} Followers</span>
+            <span>{{ profile_user.following.count }} Following</span>
+        </div>
+
+        {% if request.session.user_id and request.session.user_id != profile_user.id %}
+            <form method="POST" action="{% url 'toggle_follow' profile_user.id %}">
+                {% csrf_token %}
+                {% if is_following %}
+                    <button type="submit" class="follow-btn unfollow-btn">Unfollow</button>
+                {% else %}
+                    <button type="submit" class="follow-btn">Follow</button>
+                {% endif %}
+            </form>
+        {% endif %}
+
+    </div>
+</section>
+
+<section class="about">
+    <h2>About Me</h2>
+
+    {% if profile_user.bio %}
+        <p>{{ profile_user.bio }}</p>
+    {% else %}
+        <p>No bio added yet.</p>
+    {% endif %}
+</section>
+
+<section class="posts">
+    <h2>{{ profile_user.name }}'s Trips</h2>
+
+    <div class="trip-container">
+        {% for post in posts %}
+        <div class="trip-card">
+
+            <a href="{% url 'post_detail' post.id %}">
+                {% if post.image %}
+                    <img src="{{ post.image.url }}" alt="{{ post.title }}" class="trip-img">
+                {% endif %}
+            </a>
+
+            <div class="trip-info">
+                <h3>{{ post.title }}</h3>
+                <p class="location">📍 {{ post.location_name }}</p>
+                <p class="desc">{{ post.description|truncatewords:15 }}</p>
+
+                <div class="card-actions">
+                    <a href="{% url 'post_detail' post.id %}" class="view-btn">View</a>
+                    <a href="/map/?lat={{ post.latitude }}&lng={{ post.longitude }}" class="map-btn">Map</a>
+                </div>
+            </div>
+
+        </div>
+        {% empty %}
+            <p style="padding:20px;">No trips posted yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+</body>
+</html>

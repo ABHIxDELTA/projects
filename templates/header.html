@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="header.css">
+    <title>Document</title>
+</head>
+
+    
+<nav class="navbar">
+    <div class="logo">Travel With Me</div>
+
+    <ul class="nav-links">
+        <li><a href="{% url 'slideshow' %}">7 Wonders</a></li>
+        <li><a href="{% url 'map' %}">Map</a></li>
+        <li><a href="{% url 'postss' %}">posts</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="{% url 'profile' %}">Profile</a></li>
+        <li><a href="{% url 'mainmenu' %}">Home</a></li>
+        <li><a href="{% url 'notifications' %}">🔔</a></li>
+
+    </ul>
+
+    <div class="menu-toggle" id="mobile-menu">
+        ☰
+    </div>
+</nav>
+
+<script>
+const menu = document.getElementById("mobile-menu");
+const navLinks = document.querySelector(".nav-links");
+
+menu.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+});
+</script>
+
+</html>

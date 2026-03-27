@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Trips</title>
+    <link rel="stylesheet" href="{% static 'css/postss.css' %}">
+</head>
+
+<body>
+
+<header>
+    <h2>Explore</h2>
+    <div>
+        <a href="{% url 'map' %}">Map</a>
+        <a href="{% url 'profile' %}">Profile</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+</header>
+<form method="GET" action="{% url 'postss' %}" class="search-form">
+    <input type="text" name="q" placeholder="Search by title, place, description..." value="{{ query }}">
+    <button type="submit">Search</button>
+</form>
+
+<section class="gallery">
+
+    {% for post in posts %}
+    <div class="post-card">
+
+        <a href="{% url 'post_detail' post.id %}">
+            {% if post.image %}
+                <img src="{{ post.image.url }}" class="post-img">
+            {% endif %}
+        </a>
+
+        <div class="post-info">
+            <h3>{{ post.title }}</h3>
+            <p class="location">📍 {{ post.location_name }}</p>
+            <p class="desc">{{ post.description|truncatewords:20 }}</p>
+            <button class="like-btn" data-id="{{ post.id }}">
+                ❤️ <span>{{ post.likes.count }}</span>
+            </button>
+
+            <div class="meta">
+                <a href="{% url 'user_profile' post.author.id %}" class="author-link">
+                    By {{ post.author.name }}
+                </a>
+                <a href="/map/?lat={{ post.latitude }}&lng={{ post.longitude }}">Map</a>
+            </div>
+            
+        </div>
+
+    </div>
+    {% empty %}
+        <p style="padding:20px;">No posts available.</p>
+    {% endfor %}
+
+</section>
+
+</body>
+<script>
+function getCookie(name) {
+    let cookieValue = null;
+
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+
+    return cookieValue;
+}
+
+const csrftoken = getCookie('csrftoken');
+
+document.querySelectorAll('.like-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+        const postId = this.dataset.id;
+        const span = this.querySelector('span');
+
+        fetch(`/like/${postId}/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': csrftoken,
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Server error: ' + response.status);
+            }
+            return response.json();
+        })
+        .then(data => {
+            span.innerText = data.likes_count;
+        })
+        .catch(error => {
+            console.error('Like error:', error);
+            alert('Like failed');
+        });
+    });
+});
+</script>
+</html>

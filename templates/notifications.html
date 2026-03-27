@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <title>Notifications</title>
+    <link rel="stylesheet" href="{% static 'css/notifications.css' %}">
+</head>
+<body>
+
+<header>
+    <h2>Notifications</h2>
+    <a href="{% url 'mainmenu' %}">Home</a>
+</header>
+
+<div class="notifications-container">
+    {% for n in notifications %}
+        <div class="notification-box">
+            <p>{{ n.message }}</p>
+            <small>{{ n.created_at }}</small>
+        </div>
+    {% empty %}
+        <p>No notifications yet.</p>
+    {% endfor %}
+</div>
+
+</body>
+</html>

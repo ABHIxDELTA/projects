@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+    {% load static %}
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{% static 'css/slideshow.css' %}">
+<link rel="stylesheet" href="{% static 'css/header.css' %}">
+<title>Wonders Of The World</title>
+</head>
+<body>
+<header>
+    {% include 'header.html' %}
+</header>
+
+<div class="main">
+
+<div class="slider">
+
+<div class="progress"></div>
+
+<div class="slides" id="slides">
+
+<!-- Slide 1 -->
+
+<div class="slide">
+
+<div class="image">
+<img src="{% static 'images/gwchina.jpg' %}">
+</div>
+
+<div class="text">
+<h1>Great Wall of China</h1>
+<p>The Great Wall stretches more than 21,000 kilometers and was built to protect Chinese states from invasions.</p>
+</div>
+
+</div>
+
+
+<!-- Slide 2 -->
+
+<div class="slide">
+
+<div class="image">
+<img src="{% static 'images/petrra.png' %}">
+</div>
+
+<div class="text">
+<h1>Petra</h1>
+<p>An ancient city carved into red sandstone cliffs in Jordan and one of the world's most extraordinary archaeological sites.</p>
+</div>
+
+</div>
+
+
+<!-- Slide 3 -->
+
+<div class="slide">
+
+<div class="image">
+<img src="{% static 'images/christtt.png' %}">
+</div>
+
+<div class="text">
+<h1>Christ the Redeemer</h1>
+<p>This massive statue overlooks Rio de Janeiro and symbolizes peace and Christianity.</p>
+</div>
+
+</div>
+
+
+<!-- Slide 4 -->
+
+<div class="slide">
+
+<div class="image">
+<img src="{% static 'images/machu.png' %}">
+</div>
+
+<div class="text">
+<h1>Machu Picchu</h1>
+<p>An ancient Incan city located high in the Andes mountains of Peru.</p>
+</div>
+
+</div>
+
+
+<!-- Slide 5 -->
+
+<div class="slide">
+
+<div class="image">
+<img src="{% static 'images/Chichen_itza_3.jpg' %}">
+</div>
+
+<div class="text">
+<h1>Chichen Itza</h1>
+<p>A famous Mayan archaeological site known for the pyramid of Kukulcán.</p>
+</div>
+
+</div>
+
+
+<!-- Slide 6 -->
+
+<div class="slide">
+
+<div class="image">
+<img src="{% static 'images/coll.jpg' %}">
+</div>
+
+<div class="text">
+<h1>Colosseum</h1>
+<p>The largest amphitheater ever built and a symbol of ancient Roman engineering.</p>
+</div>
+
+</div>
+<!-- Slide 7 -->
+<div class="slide">
+<div class="image">
+<img src="{% static 'images/taj-mahal.jpg' %}">
+</div>
+<div class="text">
+<h1>Taj Mahal</h1>
+<p>A white marble mausoleum built by Emperor Shah Jahan in memory of his wife Mumtaz Mahal.</p>
+</div>
+</div>
+</div>
+<button class="nav prev" onclick="prevSlide()">❮</button>
+<button class="nav next" onclick="nextSlide()">❯</button>
+<div class="dots" id="dots"></div>
+</div>
+</div>
+</body>
+<script src="{% static 'js/slideshow.js' %}"></script>
+</html>

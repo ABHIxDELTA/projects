@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Trip</title>
+    <link rel="stylesheet" href="{% static 'css/editpost.css' %}">
+</head>
+<body>
+
+    <h2>Edit Travel Story</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" value="{{ post.title }}" required>
+
+        <label for="location_name">Location Name</label>
+        <input type="text" id="location_name" name="location_name" value="{{ post.location_name }}" required>
+
+        <input type="hidden" name="latitude" value="{{ post.latitude }}">
+        <input type="hidden" name="longitude" value="{{ post.longitude }}">
+
+        <label for="image">Change Image</label>
+        <input type="file" id="image" name="image" accept="image/*">
+
+        {% if post.image %}
+            <p>Current Image:</p>
+            <img src="{{ post.image.url }}" alt="{{ post.title }}" style="width:200px; height:140px; object-fit:cover; border-radius:10px; margin-bottom:15px;">
+        {% endif %}
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" required>{{ post.description }}</textarea>
+
+        <button type="submit">Update Trip</button>
+    </form>
+
+</body>
+</html>

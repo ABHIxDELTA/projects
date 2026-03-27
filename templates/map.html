@@ -1,0 +1,30 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stories Map</title>
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/map.css' %}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+</head>
+<header> {% include "header.html" %}</header>
+<body>
+<div class="top-bar">
+        <input type="text" id="searchInput" placeholder="Search place, title, description">
+        <button onclick="searchPosts()">Search</button>
+        <button onclick="loadAllPosts()">Show All</button>
+    </div>
+
+
+
+<div id="map" style="height: 100vh;"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script src="{% static 'js/map.js' %}"></script>
+
+</body>
+</html>
+
+

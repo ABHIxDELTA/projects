@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <link rel="stylesheet" href="{% static 'css/editpf.css' %}">
+</head>
+<body>
+
+    <div class="edit-container">
+        <h1>Edit Profile</h1>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <label>Name</label>
+            <input type="text" name="name" value="{{ user.name }}" required>
+
+            <label>Username</label>
+            <input type="text" name="username" value="{{ user.username|default:'' }}">
+
+            <label>Email</label>
+            <input type="email" name="email" value="{{ user.email }}" required>
+
+            <label>Bio</label>
+            <textarea name="bio" rows="5">{{ user.bio|default:'' }}</textarea>
+
+            <label>Profile Image</label>
+            <input type="file" name="profile_image">
+
+            <div class="btn-group">
+                <button type="submit">Save Changes</button>
+                <a href="{% url 'profile' %}" class="cancel-btn">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

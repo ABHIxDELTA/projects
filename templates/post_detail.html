@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ post.title }}</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/post_detail.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+    {% if post.image %}
+        <img src="{{ post.image.url }}" class="post-img">
+    {% endif %}
+
+    <h1>{{ post.title }}</h1>
+    <p class="location">📍 {{ post.location_name }}</p>
+
+    <p class="desc">{{ post.description }}</p>
+
+    <a href="{% url 'profile' %}" class="back">← Back to Profile</a>
+    <div class="comments">
+    {% for comment in comments %}
+        <div class="comment-box">
+            <strong>{{ comment.user.name }}</strong>
+            <p>{{ comment.text }}</p>
+            <small>{{ comment.created_at }}</small>
+
+            {% if request.session.user_id == comment.user.id %}
+            <form method="POST" action="{% url 'delete_comment' comment.id %}" class="comment-delete-form">
+                {% csrf_token %}
+                <button type="submit" class="comment-delete-btn"
+                    onclick="return confirm('Delete this comment?')">
+                    Delete
+                </button>
+            </form>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>No comments yet.</p>
+    {% endfor %}
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+    {% load static %}
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{% static 'css/emailexists.css' %}">
+<title>Email Already Used</title>
+
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="icon">⚠️</div>
+
+<h1>Email Already Used</h1>
+
+<p>
+The email address you entered is already registered.
+Please login with your existing account or use another email.
+</p>
+
+<button>
+<a href="{% url 'home' %}">Go Back</a>
+</button>
+
+</div>
+
+</body>
+</html>

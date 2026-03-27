@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{%static 'css/login_regpage.css'%}"> 
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="icon" href="#"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>sign in/up</title>
+</head>
+
+<body>
+    <div class="body">
+    <img src="{% static 'images/image7.png' %}" alt="">
+    <div class="container" id="container">
+        <div class="form-container sign-up">
+            <form method="POST" action="{% url 'home' %}">
+                {% csrf_token %}
+                <h1>Create Account</h1>
+                <div class="social-icons">
+                    <a href="#" class="icons"><i class='bx bxl-google'></i></a>
+                    <a href="#" class="icons"><i class='bx bxl-facebook'></i></a>
+                    <a href="#" class="icons"><i class='bx bxl-github'></i></a>
+                    <a href="#" class="icons"><i class='bx bxl-linkedin'></i></a>
+                </div>
+                <span>Register with E-mail</span>
+                <input id=user_id,user.name type="text"name="name" placeholder="Name">
+                <input type="email" name="email" placeholder="Enter E-mail" name="email">
+                <input type="password" name="password" placeholder="Enter Password" name="password">
+                <button type="submit">Sign Up</button>
+            </form>
+        </div>
+
+        <div class="form-container sign-in">
+            <form method="POST" action="{% url 'login' %}">
+                {% csrf_token %}
+                <h1>Sign In</h1>
+                 {% if error %}
+                <p style="color:red;">{{ error }}</p>
+                {% endif %}
+
+                <div class="social-icons">
+                    <a href="#" class="icons"><i class='bx bxl-google'></i></a>
+                    <a href="#" class="icons"><i class='bx bxl-facebook'></i></a>
+                    <a href="#" class="icons"><i class='bx bxl-github'></i></a>
+                    <a href="#" class="icons"><i class='bx bxl-linkedin'></i></a>
+                </div>
+                <span>Sign in With Email & Password</span>
+                <input type="email" name="email" placeholder="Enter E-mail" required>
+                <input type="password" name="password" placeholder="Enter Password" required>
+                <a href="#">Forget Password?</a>
+                <button type="submit">Sign In</button>
+            </form>
+        </div>
+
+        <div class="toggle-container">
+            <div class="toggle">
+                <div class="toggle-panel toggle-left">
+                    <h1>WELCOME <br> TRAVEL BLOG</h1>
+                    <p>Sign in With Email & Password</p>
+                    <button class="hidden" id="login">Sign In</button>
+                </div>
+                <div class="toggle-panel toggle-right">
+                    <h1>Hello World</h1>
+                    <p>Sign up now and enjoy our site</p>
+                    <button class="hidden" id="register">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+<script src="{%static 'js/script.js'%}"></script>
+</html>

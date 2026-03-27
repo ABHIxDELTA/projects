@@ -1,0 +1,214 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background:#242e2e; ;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            height: 100%;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        .create-container,.action-btn,.caption-input{
+            background: linear-gradient(to right, #03bc28, #4aff02),67;
+            border: rgb(255,244,79) solid bold;
+        }
+        .create-container {
+            /* background: linear-gradient(to right, #03bc28, #4aff02); */
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            border: 1px solid rgb(255,244,79);
+            box-shadow: 50px 100px 300px rgb(255,244,79);
+            /* border-radius: 3px; */
+        }
+
+        .header {
+            padding: 16px 20px;
+            border-bottom: 1px solid rgb(255,244,79);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color:rgb(255,244,79);
+        }
+
+        .next-btn {
+            background: #242e2e;
+            color:rgb(255,244,79);
+            border:0.1px solid rgb(255,244,79);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;            
+        }
+        .next-btn:hover {
+            background-color:rgb(255,244,79);
+            border-color: rgb(255,244,79);
+            backdrop-filter: blur(50px);
+            color: #242e2e; 
+        }
+
+        .upload-area {
+            /* background: linear-gradient(to right,#03bc28 , #4aff02); */
+            padding: 56px 0;
+            text-align: center;
+            border-bottom: 1px solid rgb(255,244,79);
+        }
+
+        .upload-icon {
+            width: 78px;
+            height: 78px;
+            background: linear-gradient(45deg, #0cde28 0%,#d0ff00 25%,#12ff39 50%,#42dd12 75%,#01aa18 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            position: relative;
+        }
+
+        .upload-icon::before {
+            content: '+';
+            color:rgb(255,244,79);
+            font-size: 28px;
+            font-weight: 300;
+        }
+
+        .upload-text {
+            font-size: 18px;
+            color: rgb(255,244,79);
+            margin-bottom: 8px;
+        }
+
+        .upload-subtext {
+            color: rgb(255,244,79);
+            font-size: 14px;
+        }
+
+        .upload-subtext span {
+            color: #0095f6;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .preview-container {
+            display: none;
+            padding: 20px;
+            border-bottom: 1px solid rgb(255,244,79);
+        }
+
+        .preview-image {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .caption-section {
+            padding: 20px;
+            /* background: linear-gradient(to right,#03bc28 , #4aff02); */
+
+        }
+        .caption-input {
+            width: 100%;
+            border: none;
+            resize: vertical;
+            font-family: inherit;
+            font-size: 14px;
+            padding: 12px 40px 40px 12px;
+            outline: none;
+            min-height: 80px;
+            background: transparent;
+        }
+
+        .caption-input::placeholder {
+            color:rgb(255,244,79);
+        }
+
+        .char-count {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            font-size: 12px;
+            color: rgb(255,244,79);
+        }
+
+        .caption-wrapper {
+            position: relative;
+            min-height: 120px;
+        }
+
+        .post-actions {
+            padding: 16px 20px;
+            display: flex;
+            gap: 12px;
+            border-top: 1px solid rgb(255,244,79);
+        }
+
+        .action-btn {
+            width: 200px;
+            flex: 1;
+            padding: 12px 8px;
+            border: 1px solid rgb(255,244,79);
+            /* background:  linear-gradient(to right,#03bc28 , #4aff02); */
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .action-btn:hover {
+            background-color:rgba(0,0,0,0.20);
+            border-color: rgb(255,244,79);
+            backdrop-filter: blur(50px);
+        }
+
+        .action-btn i {
+            font-size: 16px;
+            width: 20px;
+        }
+
+        @media (max-width: 640px) {
+            .create-container {
+                border-radius: 0;
+                margin: 0;
+                border-left: none;
+                border-right: none;
+            }
+            
+            .header {
+                padding: 16px;
+            }
+            
+            .preview-image {
+                height: 400px;
+            }
+        }
+
+        /* Demo gradient backgrounds for different sections */
+        .demo-placeholder {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 200px;
+            border-radius: 8px;
+            margin: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgb(255,244,79);
+            font-size: 14px;
+        }

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Post</title>
+    <link rel="stylesheet" href="{% static 'css/postyours.css' %}">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+</head>
+
+ <header class="header">
+    {%include "header.html"%}
+    </header>
+<body>    
+    <div class="create-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Create</h1>
+            <button class="next-btn">Next</button>
+        </div>
+
+        <!-- Upload Area -->
+        <div class="upload-area">
+            <div class="upload-icon"></div>
+            <div class="upload-text">Click To Upload Your Image</div>
+            <div class="upload-subtext">
+                or <span>Select from computer</span>
+            </div>
+        </div>
+
+        <!-- Preview Area (Hidden by default - toggle with CSS if needed) -->
+        <div class="preview-container">
+            <div class="preview-image"></div>
+        </div>
+
+        <!-- Caption Section -->
+        <div class="caption-section">
+            <div class="caption-wrapper">
+                <textarea 
+                    class="caption-input" 
+                    placeholder="Write a caption..."
+                    maxlength="2200"
+                ></textarea>
+                <div class="char-count">0/2200</div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="post-actions">
+            <div class="action-btn">
+                <!-- <i style="background: #1877f2; color: white; padding: 4px; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;">.</i>
+                Share
+            </div>
+            <div class="action-btn">
+                <i style="border: 1px solid #dbdbdb; padding: 4px; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;">🔗</i>
+                Link
+            </div> -->
+            <div class="action-btn">
+                <i style="background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); 
+                           color: white; padding: 4px; border-radius: 50%; width: 24px; height: 24px; 
+                           display: flex; align-items: center; justify-content: center;">📤</i>
+                Post
+            </div>
+        </div>
+    </div>
+</body>
+</html>

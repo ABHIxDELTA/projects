@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ user.name }} | Travel Profile</title>
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+</head>
+
+<body>
+
+<header>
+    <a href="{% url 'mainmenu' %}">Home</a>
+    <a href="{% url 'logout' %}">Logout</a>
+</header>
+
+<!-- COVER -->
+<section class="cover"
+    {% if user.cover_image %}
+        style="background-image: url('{{ user.cover_image.url }}');"
+    {% endif %}
+></section>
+
+<!-- PROFILE -->
+<section class="profile-section">
+    <div class="profile-container">
+
+        {% if user.profile_image %}
+            <img src="{{ user.profile_image.url }}" class="profile-img" alt="{{ user.name }}">
+        {% else %}
+            <img src="{% static 'images/default_profile.jpg' %}" class="profile-img" alt="Default Profile">
+        {% endif %}
+
+        <h1>{{ user.name }}</h1>
+
+        {% if user.username %}
+            <p class="username">@{{ user.username }}</p>
+        {% else %}
+            <p class="username">@{{ user.name|slugify }}</p>
+        {% endif %}
+
+        <p class="email">{{ user.email }}</p>
+        <a href="{% url 'edit_profile' %}" class="edit-btn">Edit Profile</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+    <h2>About Me</h2>
+
+    {% if user.bio %}
+        <p>{{ user.bio }}</p>
+    {% else %}
+        <p>No bio added yet.</p>
+    {% endif %}
+</section>
+
+<!-- POSTS GRID -->
+<section class="posts">
+    <h2>My Trips</h2>
+
+    <div class="trip-container">
+        {% for post in posts %}
+
+        <div class="trip-card">
+
+            <!-- CLICKABLE IMAGE -->
+
+            <a href="{% url 'post_detail' post.id %}">
+                {% if post.image %}
+                    <img src="{{ post.image.url }}" alt="{{ post.title }}" class="trip-img">
+                {% endif %}
+            </a>
+
+            <div class="trip-info">
+                <h3>{{ post.title }}</h3>
+                <p class="location">📍 {{ post.location_name }}</p>
+                <p class="desc">{{ post.description|truncatewords:15 }}</p>
+
+                <div class="card-actions">
+                    <a href="{% url 'post_detail' post.id %}" class="view-btn">View</a>
+                         <button class="like-btn" data-id="{{ post.id }}">
+                            ❤️ <span>{{ post.likes.count }}</span>
+                        </button>
+
+                    <a href="/map/?lat={{ post.latitude }}&lng={{ post.longitude }}" class="map-btn">
+                        Map
+                    </a>
+
+                    <a href="{% url 'edit_post' post.id %}" class="edit-post-btn">
+                        Edit
+                    </a>
+                </div>
+
+                <!-- DELETE BUTTON -->
+                <form method="POST" action="{% url 'delete_post' post.id %}" class="delete-form">
+                    {% csrf_token %}
+                    <button type="submit" class="delete-btn"
+                        onclick="return confirm('Are you sure you want to delete this post?')">
+                        Delete
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+        {% empty %}
+            <p style="padding:20px;">No trips posted yet.</p>
+        {% endfor %}
+    </div>
+</section>
+<script>
+function getCookie(name) {
+    let cookieValue = null;
+
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+
+    return cookieValue;
+}
+
+const csrftoken = getCookie('csrftoken');
+
+document.querySelectorAll('.like-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+        const postId = this.dataset.id;
+        const span = this.querySelector('span');
+
+        fetch(`/like/${postId}/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': csrftoken,
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Server error: ' + response.status);
+            }
+            return response.json();
+        })
+        .then(data => {
+            span.innerText = data.likes_count;
+        })
+        .catch(error => {
+            console.error('Like error:', error);
+            alert('Like failed');
+        });
+    });
+});
+</script>
+</body>
+</html>

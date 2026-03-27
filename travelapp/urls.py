@@ -1,0 +1,30 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.login, name="login"),
+    path('home/', views.home, name="home"),
+    path('successful/', views.success, name="success"),
+    path('successful/mainmenu/', views.mainmenu, name="mainmenu"),
+    path('successful/profile/', views.profile, name="profile"),
+    path('successful/postyours/', views.postyours, name="postyours"),
+    path("map/", views.map_view, name="map"),
+    path('createpost/', views.createpost, name="createpost"),
+    path('slideshow/', views.slideshow, name="slideshow"),
+    path('successful/logout/', views.logout, name='logout'),
+    path('intro/', views.intro, name='intro'),
+    path('api/posts/', views.get_posts, name='posts_api'),
+    path('post/<int:id>/', views.post_detail, name='post_detail'),
+    path('deletepost/<int:id>/', views.delete_post, name='delete_post'),
+    path('editprofile/', views.edit_profile, name='edit_profile'),
+    path('postss/', views.postss, name='postss'),
+    path('editpost/<int:id>/', views.edit_post, name='edit_post'),
+    path('like/<int:id>/', views.toggle_like, name='toggle_like'),
+    path('user/<int:id>/', views.user_profile, name='user_profile'),
+    path('deletecomment/<int:id>/', views.delete_comment, name='delete_comment'),
+    path('follow/<int:id>/', views.toggle_follow, name='toggle_follow'),
+    path('notifications/', views.notifications, name='notifications'),
+    path('posts/', views.postss, name='postss'),
+    path('map/', views.map_page, name='map_page'),
+    path('search-posts-api/', views.search_posts_api, name='search_posts_api'),
+]

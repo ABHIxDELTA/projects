@@ -1,0 +1,83 @@
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #2e2e2e, #1c1c1c);
+            color: #f5e663;
+        }
+
+        .success-container{
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #f5e663;
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 0 25px rgba(245, 230, 99, 0.25);
+        }
+
+        .success-container h1{
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: #f5e663;
+        }
+
+        .success-container p{
+            font-size: 1rem;
+            color: #d6d6d6;
+            margin-bottom: 35px;
+        }
+
+        .button-group{
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .button-group a{
+            text-decoration: none;
+            background: #f5e663;
+            color: #1f1f1f;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .button-group a:hover{
+            background: #fff27a;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(245, 230, 99, 0.35);
+        }
+
+        @media (max-width: 500px){
+            .success-container{
+                padding: 35px 20px;
+            }
+
+            .success-container h1{
+                font-size: 1.8rem;
+            }
+
+            .button-group{
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .button-group a{
+                width: 100%;
+            }
+        }
+    

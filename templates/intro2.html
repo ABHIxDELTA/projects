@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+{%load static%}
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Intro</title>
+<link rel="stylesheet" href="{% static 'css/intro2.css' %}">
+</head>
+
+<body>
+
+<!-- PROFILE MENU -->
+<div class="profile-menu">
+
+{% if username %}
+<div class="profile-toggle" onclick="toggleMenu()">
+    Hi, {{ username }} 
+    {% comment %} {% if user.profile_image %}
+        <img src="{{ user.profile_image.url }}" class="profile-img" alt="{{ user.name }}">
+    {% else %}
+        <img src="{% static 'images/default_profile.jpg' %}" class="profile-img" alt="Default Profile">
+    {% endif %} {% endcomment %}
+</div>
+{% endif %}
+
+<div id="dropdown" class="dropdown-menu">
+<a href="{% url 'profile' %}">Profile</a>
+<a href="">My Trips</a>
+<a href="">Saved Places</a>
+<a href="{% url 'logout' %}">Logout</a>
+</div>
+
+</div>
+
+<!-- INTRO SCREEN -->
+<div class="intro" id="intro">
+
+<h1 class="intro-title">Welcome Traveller</h1>
+
+<p>This is your space to share journeys and experiences.Lets start your journey from here!This will be a legendary adventure.</p>
+
+<div class="intro-buttons">
+<button onclick="goPage('postyours')">Write Your Story</button>
+<button onclick="goPage('mainmenu')">Explore</button>
+<button onclick="goPage('{% url 'map' %}')">Map</button>
+</div>
+
+</div>
+
+<script src="{% static 'js/intro2.js' %}"></script>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static%}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{%static 'css/successful.css'%}">
+    <title>successfull</title>
+</head>
+<body>
+    <!-- <img src="{% static 'images/imagety.jpg'%}" alt=""> -->
+    <div class="container">
+      
+        <div class="success">
+            <div><h1>You Have Successfully Logged In</h1></div>
+            <a href="{% url 'profile' %}"><div class="btn"><button class="continue">Profile</button></a>
+            <a href="{% url 'mainmenu' %}"><button class="mscreen" >Mainmenu</button></div></a>
+        </div>
+
+    </div>
+</body>
+</html>

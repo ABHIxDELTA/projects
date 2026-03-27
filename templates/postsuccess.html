@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/postsuccess.css' %}">
+    <title>Post Created Successfully</title>
+
+</head>
+<body>
+
+    <div class="success-container">
+        <h1>Post Successfully Created!</h1>
+        <p>Your travel story has been posted successfully.</p>
+
+        <div class="button-group">
+            <a href="{% url 'profile' %}">Go to Profile</a>
+            <a href="{% url 'mainmenu' %}">Main Menu</a>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/createpost.css' %}">
+</head>
+<body>
+    
+ <h2>Create Travel Story</h2>
+    
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" placeholder="Enter trip title" required>
+
+        <label for="location">Location Name</label>
+        <input type="text" id="location" name="location_name" placeholder="Enter location" required>    
+        <label for="latitude">Latitude</label>
+        <input type="hidden" id="latitude" name="latitude" value="{% if lat %}{{ lat }}{% endif %}" readonly>
+
+        <label for="longitude">Longitude</label>
+        <input type="hidden" id="longitude" name="longitude" value="{% if lng %}{{ lng }}{% endif %}" readonly>
+
+        <label for="image">Image</label>
+        <input type="file" id="image" name="image" accept="image/*" required>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" placeholder="Describe your experience..." required></textarea>
+
+        <button type="submit" >Post Trip</button>
+    </form>
+</body>
+</html>
+
+
+

@@ -1,0 +1,67 @@
+  body {
+    font-family: Arial, sans-serif;
+    background-color:  #242e2e;
+    margin: 0;
+    padding: 0;
+}
+image input[type="file"] {
+    width: 20px;
+    height: 4px;
+}
+
+h2 {
+    text-align: center;
+    color: #e0ff18;
+    margin-top: 30px;
+}
+
+form {
+    background: #e0ff18;
+    max-width: 400px;
+    margin: 30px auto;
+    padding: 25px 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+input[readonly] {
+    background-color: #f0f0f0;
+    cursor: not-allowed;
+}
+
+textarea {
+    resize: none;
+    height: 100px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #2193b0;
+    border: none;
+    color: #fff;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: #176d81;
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
